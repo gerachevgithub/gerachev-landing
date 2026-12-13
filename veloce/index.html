@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veloce — Timer de intervalos para iPhone y Apple Watch</title>
+<meta name="description" content="Timer de intervalos para HIIT, Tabata, boxeo, circuitos y carrera: números gigantes que se leen a 3 metros, voz en español, música en la misma pantalla, Apple Watch y Salud. Pago único, sin suscripción.">
+<meta property="og:title" content="Veloce — Timer de intervalos para iPhone y Apple Watch">
+<meta property="og:description" content="HIIT, Tabata, boxeo, circuitos y carrera con números gigantes, voz en español, música y Apple Watch. Pago único, sin suscripción.">
+<meta property="og:url" content="https://www.gerachev.com/veloce/">
+<meta property="og:image" content="https://www.gerachev.com/assets/icons/veloce.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/icons/veloce.png">
+<link rel="apple-touch-icon" href="/assets/icons/veloce.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F8F7F4;--surface:#FFFFFF;--border:#E2E0D8;--ink:#1A1916;--text2:#5F5C55;--muted:#77746D;--subtle:#F0EEE8;--lime:#D7FF3A;--dark:#111111;--r:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#121210;--surface:#1B1B19;--border:#2E2D29;--ink:#F4F3EF;--text2:#B3B0A8;--muted:#8F8C85;--subtle:#23231F}}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+.mono{font-family:'DM Mono',monospace}
+nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:60px;padding:0 clamp(1rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+nav.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500}
+nav.top .brand img{width:30px;height:30px;border-radius:8px}
+nav.top ul{display:flex;gap:clamp(.8rem,3vw,1.8rem);list-style:none}
+nav.top ul a{font-size:14px;color:var(--text2);text-decoration:none}
+nav.top ul a:hover{color:var(--ink)}
+@media (max-width:620px){nav.top ul li.hide-sm{display:none}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,5vw,4rem)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:clamp(3rem,9vw,6.5rem) 0 clamp(3rem,7vw,5rem)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.6rem}
+.tag img{width:22px;height:22px;border-radius:6px}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:300;line-height:1.06;letter-spacing:-.03em}
+h1 em{font-style:italic}
+.hl{background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%);color:#1A1916;padding:0 .06em}
+@media (prefers-color-scheme:dark){.hl{color:var(--ink);background:linear-gradient(transparent 60%,rgba(215,255,58,.35) 60%,rgba(215,255,58,.35) 92%,transparent 92%)}}
+.lead{margin-top:1.6rem;font-size:clamp(1rem,2vw,1.15rem);color:var(--text2);font-weight:300;max-width:520px;line-height:1.7}
+.stores{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.store{display:flex;align-items:center;gap:10px;background:var(--dark);color:#fff;text-decoration:none;border-radius:12px;padding:9px 16px;min-width:180px}
+.store svg{width:24px;height:24px;flex:none}
+.store small{display:block;font-size:10.5px;opacity:.75;line-height:1.1}
+.store b{display:block;font-weight:500;font-size:15px;line-height:1.2}
+.store.soon{opacity:.82}
+.note{margin-top:.9rem;font-size:13px;color:var(--muted)}
+/* teléfono */
+.phones{position:relative;display:flex;justify-content:center;gap:1rem;min-height:520px}
+.phone{width:250px;height:520px;border-radius:40px;background:#0b0b0c;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);flex:none}
+.phone.back{position:absolute;right:calc(50% - 250px);top:46px;transform:rotate(5deg) scale(.92);opacity:.97}
+.phone.front{position:relative;left:-60px;z-index:2}
+@media (max-width:620px){.phone.back{display:none}.phone.front{left:0}}
+.screen{width:100%;height:100%;border-radius:31px;background:#F2F2F0;overflow:hidden;color:#111;font-size:11px;position:relative}
+.sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font-weight:600;font-size:10px}
+.scr-pad{padding:6px 12px}
+.scr-title{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:4px 2px 8px}
+.darkcard{background:#111;color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.darkcard .lbl{font-size:9.5px;opacity:.7}
+.darkcard .big{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.darkcard .pill{display:inline-block;background:var(--lime);color:#111;border-radius:99px;padding:2px 8px;font-size:9px;font-weight:600;margin-top:6px}
+.cnts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.cnt{background:#fff;border-radius:12px;padding:8px}
+.cnt b{display:block;font-size:16px}
+.cnt span{font-size:8.5px;color:#6B6B70}
+.row{background:#fff;border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.av{width:26px;height:26px;border-radius:50%;background:#E5E5EA;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:10px;flex:none}
+.row .nm{flex:1;font-weight:600;font-size:10.5px}
+.row .nm small{display:block;font-weight:400;color:#6B6B70;font-size:9px}
+.st{font-size:8.5px;font-weight:600;border-radius:99px;padding:2px 7px}
+.st.late{background:#FEE2E2;color:#991B1B}.st.today{background:#FFEDD5;color:#9A3412}.st.ok{background:#DCFCE7;color:#166534}.st.soon{background:#FEF3C7;color:#92400E}
+.mini-btn{background:var(--lime);color:#111;font-weight:600;font-size:9px;border-radius:99px;padding:3px 9px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E5E5EA;display:flex;justify-content:space-around;padding:8px 6px 14px;font-size:8.5px;color:#8E8E93}
+.tabbar b{color:#111}
+.rcpt{background:#fff;border-radius:16px;margin:10px 12px;padding:14px}
+.rcpt .ok{width:34px;height:34px;border-radius:50%;background:#16A34A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 6px}
+.rcpt h4{text-align:center;font-size:13px}
+.rcpt .sm{text-align:center;color:#6B6B70;font-size:9px;margin-bottom:10px}
+.rl{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #E5E5EA;font-size:10px}
+.rl:last-of-type{border-bottom:none}
+.tot{display:flex;justify-content:space-between;background:#111;color:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;font-weight:600}
+.legend{font-size:8px;color:#8E8E93;text-align:center;margin-top:8px}
+.wa{background:#25D366;color:#fff;text-align:center;border-radius:12px;padding:9px;font-weight:600;margin:0 12px 6px}
+.share{background:#fff;text-align:center;border-radius:12px;padding:9px;font-weight:600;margin:0 12px}
+.tablet{width:min(520px,100%);aspect-ratio:4/3;border-radius:28px;background:#0b0b0c;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.tablet .screen{border-radius:18px;background:#0f1a12;color:#fff}
+.tablet.tilt{transform:rotate(-2deg)}
+.tablet svg{display:block;width:100%;height:100%}
+/* secciones */
+section{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--border)}
+.label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;letter-spacing:-.025em;line-height:1.12;max-width:720px}
+h2 em{font-style:italic}
+.sub2{color:var(--text2);font-weight:300;max-width:620px;margin-top:1rem;line-height:1.7}
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+@media (max-width:760px){.props{grid-template-columns:1fr}}
+.prop{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem}
+.prop .n{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
+.prop h3{font-size:1.1rem;font-weight:500;margin:.4rem 0}
+.prop p{color:var(--text2);font-size:.92rem;font-weight:300}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:2.5rem}
+.feat{background:var(--surface);padding:1.6rem}
+.feat .ic{font-size:22px;width:44px;height:44px;border-radius:12px;background:var(--subtle);display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+.feat h3{font-size:1rem;font-weight:500;margin-bottom:.3rem}
+.feat p{color:var(--text2);font-size:.88rem;font-weight:300;line-height:1.6}
+.pro-tag{font-family:'DM Mono',monospace;font-size:9.5px;background:var(--lime);color:#111;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.steps ol{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex:none}
+.steps li b{display:block;font-weight:500}
+.steps li span{color:var(--text2);font-size:.92rem;font-weight:300}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+@media (max-width:860px){.prices{grid-template-columns:1fr}}
+.price{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;gap:.8rem}
+.price.best{background:var(--dark);color:#F4F3EF;border-color:var(--dark)}
+.price.best .muted,.price.best li{color:#C9C6BE}
+.price .pn{font-weight:500;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.price .amt{font-size:2.4rem;font-weight:300;letter-spacing:-.03em}
+.price .amt small{font-size:.9rem;color:var(--muted)}
+.price ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.price li{font-size:.9rem;color:var(--text2);padding-left:1.4rem;position:relative}
+.price li::before{content:'✓';position:absolute;left:0;color:#16A34A;font-weight:600}
+.price.best li::before{color:var(--lime)}
+.badge{font-family:'DM Mono',monospace;font-size:10px;background:var(--lime);color:#111;border-radius:99px;padding:2px 8px}
+.muted{color:var(--muted);font-size:.85rem}
+.faq{margin-top:2rem;border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden}
+.faq details{background:var(--surface);border-bottom:1px solid var(--border)}
+.faq details:last-child{border-bottom:none}
+.faq summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;font-weight:500;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-weight:300;font-size:1.3rem;line-height:1;color:var(--muted)}
+.faq details[open] summary::after{content:'–'}
+.faq details p{padding:0 1.4rem 1.2rem;color:var(--text2);font-weight:300;line-height:1.7}
+.cta{background:var(--dark);color:#F4F3EF;border-radius:var(--r);padding:clamp(2rem,5vw,3.5rem);display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
+.cta h2{color:#F4F3EF}
+.cta p{color:#B3B0A8;font-weight:300;margin-top:.5rem}
+.btn{display:inline-block;font-size:14px;text-decoration:none;padding:11px 20px;border-radius:99px;border:1px solid var(--border)}
+.btn.lime{background:var(--lime);color:#111;border-color:var(--lime);font-weight:500}
+footer{border-top:1px solid var(--border);padding:2.5rem 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer p,footer a{font-size:12px;color:var(--muted);text-decoration:none}
+footer nav{display:flex;gap:1.3rem;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero > div{animation:fadeUp .6s ease both}.hero .phones{animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* Veloce: pantallas del timer */
+.screen.neon{background:#0A0A0A;color:#F2F2F0}
+.screen.light{background:#fff;color:#0A0A0A}
+.tm-top{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 0;font-size:10px;color:#8E8E93}
+.tm-phase{font-family:-apple-system,'SF Pro Rounded',system-ui,sans-serif;font-weight:800;letter-spacing:.06em;font-size:15px;text-align:center;margin-top:30px}
+.tm-ex{text-align:center;font-size:11px;color:#8E8E93;margin-top:2px}
+.tm-num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-align:center;line-height:.9;letter-spacing:-.02em;font-size:178px;margin-top:6px}
+.tm-bar{height:6px;border-radius:99px;background:#222;margin:10px 18px 0;overflow:hidden}
+.tm-bar i{display:block;height:100%;border-radius:99px}
+.tm-next{display:flex;justify-content:space-between;padding:10px 18px 0;font-size:10.5px;color:#8E8E93}
+.tm-ctl{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.tm-ctl span{width:46px;height:46px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-size:15px;color:#F2F2F0}
+.tm-ctl span.big{width:58px;height:58px;font-size:18px}
+.tm-music{position:absolute;left:10px;right:10px;bottom:12px;background:#1C1C1E;border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:10px}
+.tm-music .art{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#FF4FD8,#5B8CFF);flex:none}
+.tm-music b{display:block;font-size:10.5px}
+.tm-music small{color:#8E8E93}
+.screen.light .tm-bar{background:#E5E5EA}
+.screen.light .tm-ctl span{background:#F2F2F0;color:#0A0A0A}
+.screen.light .tm-music{background:#F2F2F0}
+.pill{display:inline-block;color:#fff;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800;letter-spacing:.06em}
+.phases{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.6rem}
+.phase-chip{display:flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:5px 12px}
+.phase-chip i{width:10px;height:10px;border-radius:50%;display:block}
+</style>
+</head>
+<body>
+<nav class="top">
+  <a class="brand" href="/veloce/"><img src="/assets/icons/veloce.png" alt="">Veloce</a>
+  <ul>
+    <li class="hide-sm"><a href="#funciones">Funciones</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li class="hide-sm"><a href="#preguntas">Preguntas</a></li>
+    <li><a href="/">gerachev.com</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="tag"><img src="/assets/icons/veloce.png" alt="">Veloce · timer de intervalos</p>
+      <h1>Entrena por intervalos.<br><span class="hl"><em>Léelo</em></span> a tres metros.</h1>
+      <p class="lead">HIIT, Tabata, boxeo, circuitos y carrera con números gigantes, voz en español y tu música en la misma pantalla. Funciona con la pantalla bloqueada, en el Apple Watch y guarda todo en Salud.</p>
+      <div class="stores"><div class="store soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.73c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.98c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.95 2.79 1.01.08 2.04-.51 2.67-1.27z"/></svg><span><small>Próximamente en</small><b>App Store</b></span></div></div>
+      <p class="note">iPhone y Apple Watch · Pago único, sin suscripción.</p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone back"><div class="screen light">
+        <div class="sb"><span>7:05</span><span>●●● ▮</span></div>
+        <div class="tm-top"><span>Ronda 2/6</span><span>☀︎</span></div>
+        <div style="text-align:center;margin-top:28px"><span class="pill" style="background:#0077E6">DESCANSO</span></div>
+        <div class="tm-ex">Caminar</div>
+        <div class="tm-num" style="font-size:118px;margin:22px 0 18px">1:12</div>
+        <div class="tm-bar"><i style="width:20%;background:#0077E6"></i></div>
+        <div class="tm-next"><span>Siguiente: Correr 400 m</span><span>18:40</span></div>
+        <div class="tm-ctl"><span>⏮</span><span class="big">❚❚</span><span>⏭</span></div>
+        <div class="tm-music"><div class="art"></div><div style="flex:1"><b>Tu playlist</b><small>Apple Music</small></div><span>⏮ ▶ ⏭</span></div>
+      </div></div>
+      <div class="phone front"><div class="screen neon">
+        <div class="sb" style="color:#F2F2F0"><span>7:05</span><span>●●● ▮</span></div>
+        <div class="tm-top"><span>Ronda 5/8</span><span>☾ 🔒</span></div>
+        <div class="tm-phase" style="color:#CCFF00">TRABAJO</div>
+        <div class="tm-ex">Burpees</div>
+        <div class="tm-num" style="color:#CCFF00;font-size:196px">17</div>
+        <div class="tm-bar"><i style="width:58%;background:#CCFF00"></i></div>
+        <div class="tm-next"><span>Siguiente: descanso 0:10</span><span>1:43</span></div>
+        <div class="tm-ctl"><span>⏮</span><span class="big">❚❚</span><span>⏭</span></div>
+        <div class="tm-music"><div class="art"></div><div style="flex:1"><b>Tu playlist</b><small>Apple Music</small></div><span>⏮ ▶ ⏭</span></div>
+      </div></div>
+    </div>
+  </header>
+
+  <section>
+    <p class="label">Por qué Veloce</p>
+    <h2>Un timer que <em>no se pierde</em> a mitad del entrenamiento.</h2>
+    <div class="props"><div class="prop"><span class="n">01</span><h3>Se lee de lejos</h3><p>Números altos y angostos que ocupan casi toda la pantalla. Neón sobre negro, pantalla llena de color o claro para el sol.</p></div><div class="prop"><span class="n">02</span><h3>Fiable en segundo plano</h3><p>Con la pantalla bloqueada, con música y en el bolsillo: los pitidos y la voz siguen a tiempo.</p></div><div class="prop"><span class="n">03</span><h3>Hecho en español</h3><p>Voz natural en español ("Descanso", "Mitad", "Última ronda") e inglés desde el primer día.</p></div></div>
+    <div class="phases"><span class="phase-chip"><i style="background:#FF9500"></i>Preparar</span><span class="phase-chip"><i style="background:#CCFF00"></i>Trabajo</span><span class="phase-chip"><i style="background:#00E5FF"></i>Descanso</span><span class="phase-chip"><i style="background:#5B8CFF"></i>Descanso largo</span><span class="phase-chip"><i style="background:#FF4FD8"></i>Enfriamiento</span></div>
+  </section>
+
+  <section id="funciones">
+    <p class="label">Funciones</p>
+    <h2>Cuatro formas de entrenar en una sola app.</h2>
+    <div class="feats"><div class="feat"><div class="ic">⚡</div><h3>HIIT, Tabata, EMOM y AMRAP</h3><p>Plantillas listas o un timer rápido: trabajo, descanso y rondas, y a entrenar.</p></div><div class="feat"><div class="ic">🥊</div><h3>Boxeo</h3><p>Rounds con campana, aviso a los 10 segundos y candado para usarlo con guantes.</p></div><div class="feat"><div class="ic">🔁</div><h3>Circuitos por estaciones</h3><p>Core, piernas, torso, brazos o cuerpo completo, con el nombre de cada ejercicio.</p></div><div class="feat"><div class="ic">🏃</div><h3>Caminar y correr</h3><p>Intervalos por tiempo o carrera libre con "toca para finalizar".</p></div><div class="feat"><div class="ic">🎵</div><h3>Música en la pantalla</h3><p>Controla Apple Music, el volumen y tus AirPods sin salir del timer.</p></div><div class="feat"><div class="ic">🔒</div><h3>Pantalla bloqueada</h3><p>Live Activity, Dynamic Island y StandBy con la fase y el tiempo restante.</p></div><div class="feat"><div class="ic">❤️</div><h3>Salud</h3><p>Guarda tus entrenamientos en Salud para que cuenten en tus anillos.</p></div><div class="feat"><div class="ic">📈</div><h3>Progreso</h3><p>Resumen al terminar, historial, racha y minutos por semana.</p></div><div class="feat"><div class="ic">🔗</div><h3>Comparte rutinas</h3><p>Envía tu rutina por enlace o QR a tus alumnos o amigos. Sin cuentas.</p></div><div class="feat"><div class="ic">⌚</div><h3>Apple Watch <span class=pro-tag>PRO</span></h3><p>Timer en la muñeca con vibraciones y frecuencia cardiaca en vivo.</p></div><div class="feat"><div class="ic">📍</div><h3>Intervalos por distancia <span class=pro-tag>PRO</span></h3><p>Series de 400 m o un 5K con GPS, ritmo y el mapa de tu ruta.</p></div><div class="feat"><div class="ic">🧩</div><h3>Widgets, Siri e iCloud <span class=pro-tag>PRO</span></h3><p>"Oye Siri, iniciar Tabata en Veloce", tu semana en la pantalla de inicio y rutinas en todos tus dispositivos.</p></div></div>
+  </section>
+
+  <section>
+    <p class="label">Cómo funciona</p>
+    <h2>De abrir la app a sudar en tres toques.</h2>
+    <div class="steps"><ol><li><div><b>Elige</b><span>Una plantilla, una de tus rutinas o el timer rápido.</span></div></li><li><div><b>Pon tu música</b><span>Apple Music se controla desde la misma pantalla; cualquier otra app sigue sonando de fondo.</span></div></li><li><div><b>Entrena</b><span>Escucha la voz y los pitidos, mira el número desde lejos y bloquea la pantalla si quieres.</span></div></li><li><div><b>Revisa</b><span>Al terminar ves tu resumen, se guarda en Salud y suma a tu racha.</span></div></li></ol>
+      <div class="phones" aria-hidden="true" style="min-height:0"><div class="phone" style="position:relative"><div class="screen" style="background:#CCFF00;color:#0A0A0A">
+        <div class="sb"><span>7:05</span><span>●●● ▮</span></div>
+        <div class="tm-top" style="color:#0A0A0A"><span>Round 2/3</span><span>🔒</span></div>
+        <div class="tm-phase" style="color:#0A0A0A">ROUND</div>
+        <div class="tm-ex" style="color:#333">Boxeo amateur</div>
+        <div class="tm-num" style="font-size:118px;margin:22px 0 18px">2:41</div>
+        <div class="tm-bar" style="background:rgba(0,0,0,.15)"><i style="width:12%;background:#0A0A0A"></i></div>
+        <div class="tm-next" style="color:#333"><span>Siguiente: descanso 1:00</span><span>6:41</span></div>
+        <div class="tm-ctl"><span style="background:rgba(0,0,0,.12);color:#0A0A0A">⏮</span><span class="big" style="background:#0A0A0A;color:#CCFF00">❚❚</span><span style="background:rgba(0,0,0,.12);color:#0A0A0A">⏭</span></div>
+        <div class="tm-music" style="background:#0A0A0A;color:#F2F2F0"><div class="art"></div><div style="flex:1"><b>Tu playlist</b><small>Apple Music</small></div><span>⏮ ▶ ⏭</span></div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <p class="label">Precios</p>
+    <h2>Pago único. <em>Sin mensualidades.</em></h2>
+    <p class="sub2">Veloce es gratis y útil desde el primer día. Cuando quieras más, desbloquea Pro para siempre con un solo pago.</p>
+    <div class="prices" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:720px"><div class="price"><div class="pn">Gratis</div><div class="amt">$0 <small></small></div><ul><li>Timer rápido y todas las plantillas</li><li>Hasta 5 rutinas propias</li><li>Estilos Neón, Lleno y Claro, voz y música</li><li>Live Activity y Salud</li><li>Historial de 30 días</li><li>Compartir e importar rutinas</li><li>Con anuncios (nunca en el timer)</li></ul></div><div class="price best"><div class="pn">Veloce Pro<span class="badge">Recomendado</span></div><div class="amt">$4.99 <small>pago único</small></div><ul><li>Rutinas ilimitadas e historial completo</li><li>Todas las gráficas de progreso</li><li>App de Apple Watch</li><li>Intervalos por distancia con GPS</li><li>Widgets, iCloud y exportar historial (CSV)</li><li>Sin anuncios</li></ul></div></div>
+    <p class="muted" style="margin-top:1rem">Precio de referencia en dólares; App Store muestra el precio en tu moneda. Precio especial de lanzamiento las primeras semanas.</p>
+  </section>
+
+  <section id="preguntas">
+    <p class="label">Preguntas frecuentes</p>
+    <h2>Lo que más nos preguntan</h2>
+    <div class="faq"><details><summary>¿Es suscripción?</summary><p>No. Veloce Pro es un pago único ligado a tu cuenta de Apple; puedes restaurarlo en tus otros dispositivos.</p></details><details><summary>¿Sigue sonando con la pantalla bloqueada?</summary><p>Sí. Veloce abre una sesión de entrenamiento del sistema, así que la voz, los pitidos y la Live Activity siguen funcionando con el teléfono bloqueado o en el bolsillo.</p></details><details><summary>¿Qué música puedo controlar desde la app?</summary><p>Apple Music se controla desde la pantalla del timer. Cualquier otra app (Spotify, YouTube Music, podcasts) sigue sonando y Veloce baja el volumen solo durante los avisos; esa música se controla desde la pantalla bloqueada, el Centro de control, tus audífonos o el Apple Watch.</p></details><details><summary>¿Qué necesito para el Apple Watch?</summary><p>Veloce Pro y un Apple Watch con watchOS 10 o posterior. Tus rutinas y favoritos llegan solos desde el iPhone y lo que entrenas en el reloj aparece en tu historial.</p></details><details><summary>¿Mis datos se suben a internet?</summary><p>No hay cuentas ni servidores de Veloce. Tus rutinas e historial se guardan en tu iPhone y, si activas iCloud (Pro), en tu propia cuenta de iCloud.</p></details><details><summary>¿Cómo comparto una rutina con mis alumnos?</summary><p>En Rutinas, abre la rutina y toca Compartir: obtienes un enlace y un código QR. Quien lo abra la ve en Veloce y la puede guardar.</p></details><details><summary>¿Hay versión para Android?</summary><p>Por ahora no. Veloce es para iPhone y Apple Watch.</p></details></div>
+  </section>
+
+  <section style="border-top:none;padding-top:0">
+    <div class="cta">
+      <div><h2>¿Eres entrenador o tienes un gimnasio?</h2><p>Cuéntanos cómo entrenas a tus alumnos y te ayudamos a armar sus rutinas en Veloce.</p></div>
+      <a class="btn lime" href="mailto:gerachev.dev@gmail.com?subject=Veloce">Escríbenos</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Gerardo Chevez · <a href="/">gerachev.com</a></p>
+    <nav>
+      <a href="/legal/veloce/privacy.html">Privacidad</a>
+      <a href="/legal/veloce/terms.html">Términos</a>
+      <a href="/legal/veloce/support.html">Soporte</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
