@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gerardo Chevez — Apps para iOS y Android</title>
-  <meta name="description" content="Apps nativas para pequeños negocios, finanzas personales y análisis deportivo: MiClipo, Abona, CuotaGym, MiStock, Trazo y más. Desarrollador independiente en El Salvador.">
+  <meta name="description" content="Apps nativas para pequeños negocios, finanzas personales, entrenamiento y análisis deportivo: Veloce, MiClipo, Abona, CuotaGym, MiStock, Trazo y más. Desarrollador independiente en El Salvador.">
   <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
   <!-- Vista previa al compartir el enlace (WhatsApp, redes) -->
   <meta property="og:title" content="Gerardo Chevez — Apps para iOS y Android">
-  <meta property="og:description" content="MiClipo, Abona, CuotaGym, MiStock, Trazo y más apps nativas hechas en El Salvador.">
+  <meta property="og:description" content="Veloce, MiClipo, Abona, CuotaGym, MiStock, Trazo y más apps nativas hechas en El Salvador.">
   <meta property="og:url" content="https://www.gerachev.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.gerachev.com/assets/icons/cuotagym.png">
@@ -102,6 +102,8 @@
     }
     .app-card { background: var(--surface); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; transition: background .2s; }
     .app-card:hover { background: var(--accent-subtle); }
+    /* Con 3 columnas y 10 apps, rellena la última fila para que no quede el hueco gris */
+    @media (min-width: 1010px) { .apps-grid::after { content: ''; background: var(--surface); grid-column: span 2; } }
     .app-head { display: flex; align-items: center; gap: 14px; }
     .app-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; overflow: hidden; }
     .app-icon img { width: 100%; height: 100%; display: block; }
@@ -173,7 +175,7 @@
   <header class="hero">
     <p class="hero-tag">iOS &amp; Android Developer · El Salvador</p>
     <h1>Apps nativas<br>para <em>simplificar</em><br><span class="hl">lo complejo.</span></h1>
-    <p class="hero-sub">Desarrollador independiente creando herramientas para pequeños negocios, finanzas personales y análisis deportivo. Sin cuentas, sin servidores: tus datos se quedan en tu teléfono.</p>
+    <p class="hero-sub">Desarrollador independiente creando herramientas para pequeños negocios, finanzas personales, entrenamiento y análisis deportivo. Sin cuentas, sin servidores: tus datos se quedan en tu teléfono.</p>
     <div class="hero-cta">
       <a href="#apps" class="btn primary">Ver las apps</a>
       <a href="#contacto" class="btn">Contacto</a>
@@ -189,6 +191,21 @@
   <section class="section" id="apps">
     <p class="section-label">Aplicaciones</p>
     <div class="apps-grid">
+
+      <article class="app-card">
+        <div class="app-head">
+          <div class="app-icon"><img src="assets/icons/veloce.png" alt="Ícono de Veloce" width="56" height="56"></div>
+          <div><h3 class="app-name"><a href="veloce/" style="text-decoration:none">Veloce</a></h3><p class="app-cat">Fitness · Entrenamiento</p></div>
+        </div>
+        <p class="app-desc">Timer de intervalos para HIIT, Tabata, boxeo, circuitos y carrera. Números gigantes que se leen a 3 metros, voz en español, tu música en la misma pantalla, Apple Watch y Salud.</p>
+        <div class="chips"><span class="chip new">Nuevo</span><span class="chip">iPhone</span><span class="chip">Apple Watch</span></div>
+        <div class="app-links">
+          <a href="veloce/" class="app-link" style="background:var(--text-primary);color:var(--bg);border-color:var(--text-primary)">Ver app →</a>
+          <a href="legal/veloce/privacy.html" class="app-link">Privacidad</a>
+          <a href="legal/veloce/terms.html" class="app-link">Términos</a>
+          <a href="legal/veloce/support.html" class="app-link">Soporte</a>
+        </div>
+      </article>
 
       <article class="app-card">
         <div class="app-head">
@@ -342,6 +359,7 @@
         <li class="stack-item"><span class="stack-dot"></span><span>StoreKit 2 &amp; Google Play Billing</span></li>
         <li class="stack-item"><span class="stack-dot"></span><span>AVFoundation, Vision &amp; VisionKit</span></li>
         <li class="stack-item"><span class="stack-dot"></span><span>Swift Charts &amp; WidgetKit</span></li>
+        <li class="stack-item"><span class="stack-dot"></span><span>HealthKit, watchOS &amp; ActivityKit</span></li>
       </ul>
     </div>
   </section>
